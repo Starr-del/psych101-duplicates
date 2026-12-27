@@ -6,7 +6,7 @@ This document lists every claim made, the evidence for it, and how
 confident that evidence allows anyone to be. It is written to be checked.
 `verify_all.py` recomputes the numbers behind claims C1–C8 and marks each
 one pass or fail. The figures in C9a are read from the Centaur repository's
-public metadata and from the paper, not recomputed.
+public metadata and from the paper, not recomputed by that script.
 
 ---
 
@@ -132,7 +132,8 @@ Follows from C4 and C5. A model fine-tuned on these rows and then scored
 on byte-identical copies is being asked to reproduce what it memorised.
 
 **Strong.** The inference is direct, but what it implies for any published
-figure depends on C9, which is unresolved.
+figure depends on which files were used in training, which the public data
+cannot settle.
 
 ### C7 — The scale is 1.4% of the evaluation set
 
@@ -165,62 +166,12 @@ could in principle be wrong. Taken at face value, identifiers created in
 have been assigned during any later processing, which is an ordinary and
 legitimate step.
 
-### C9a — The experiment is reported in the paper, as "Tile-revealing task"
+### C9a — The paper's own statistics for this task match the duplicated training rows
 
-> **STATUS: PENDING — do not assert.** Whether Centaur was trained and
-> evaluated on the uploaded files or on corrected files is not known. If
-> corrected files were used, the published figure below was **not** computed
-> on duplicated rows, and this claim is withdrawn. Everything else in this
-> section describes the public release only.
->
-> **UNVERIFIED CITATION.** The table name and the values quoted below
-> (0.5188, 0.2966, the rank and the mean) have not been checked against the
-> published PDFs. On 24 November 2026 they could not be found in the text of
-> the Nature Supplementary Information or the main paper. The main paper
-> reports per-experiment held-out results in Figure 2a and Extended Data
-> Table 1, which gives negative log-likelihoods, not pseudo-R². They may
-> come from another version of the paper. Check them against the PDFs
-> before relying on this section.
-
-Row 21 of [`experiments.csv`](https://github.com/marcelbinz/Llama-3.1-Centaur-70B)
-in the Centaur repository reads:
-
-```
-path             kumar2023disentangling/
-paper_ref        Kumar, Dasgupta, ... & Griffiths (2023)
-task_name        Tile-revealing task
-task_type        Markov decision processes
-num_actions      49
-num_participants 799
-num_choices      365565
-```
-
-"Tile-revealing task" is the label used in Supplementary Table 2, which
-reports pseudo-R² on held-out participants as 0.5188 for Centaur against
-0.2966 for Llama. That row is therefore computed on the 92 evaluation
-rows shown in C4 to be byte-identical to training rows.
-
-*Evidence*: the authors' own metadata file, mapping dataset path to the
-name used in the paper. **Certain** as a mapping.
-
-Two limits, both of which should be stated alongside it:
-
-- The Centaur-minus-Llama gap for this row is 0.2222, which ranks 9th of
-  the 40 rows in that table against a mean of 0.1497. It is above average
-  but not anomalous, and **no claim is made that the overlap inflated it**.
-- The row shows no cognitive-model comparison, and the paper states that
-  Figure 2a includes only experiments where such a model was implemented.
-  This is most likely a supplementary table entry rather than a main-text
-  figure.
-
-What is claimed is narrow: a published number described as measuring
-prediction of held-out participants was computed entirely on rows
-identical to training rows. The number is not alleged to be wrong. The
-description of what it measures does not hold for this row.
-
-### C9d — The paper's own statistics for this task match the duplicated training rows
-
-The Supplementary Information of Binz et al. (Nature 644, 1002–1009) gives,
+The Centaur repository's
+[`experiments.csv`](https://github.com/marcelbinz/Llama-3.1-Centaur-70B)
+maps this dataset path to the name "Tile-revealing task". The Supplementary
+Information of Binz et al. (Nature 644, 1002–1009) gives,
 for the "Tile-revealing task", **1 experiment, 707 participants, 321,738
 choices**.
 
@@ -243,7 +194,7 @@ are consistent with having been computed on the duplicated build, counting
 on. The statistics could have been generated from the uploaded dataset when
 the Supplementary Information was written, after training. It raises the
 probability that training also used the duplicated build; it does not settle
-it. C9a stays pending until the dataset's authors answer.
+it. The public data cannot settle it.
 
 *Evidence*: the SI's task metadata (read 24 November 2026 from the Helmholtz
 Munich repository copy of the Supplementary Information; **still to be
@@ -307,12 +258,8 @@ established. Only the dataset's authors could test it.
   **Ruggeri is unresolved and deliberately out of scope.** It warrants the
   same treatment kumar received, as separate work. No claim about it,
   in either direction, should be drawn from this document.
-- **That the overlap inflated the reported figure.** C9a establishes that
-  a published number rests on these rows. It does not show the number is
-  too high — the Centaur-minus-Llama gap for this row is unremarkable
-  against the other 39, and a pseudo-R² of 0.5188 is not what verbatim
-  memorisation would look like. The claim is about what the figure
-  measures, not its magnitude.
+- **That the overlap inflated any reported figure.** No claim is made about
+  any result in the paper.
 - **That the corpus-wide aggregate is materially affected.** This is one of
   the 76 experiment files in the public training split, and 1.4% of the
   evaluation set's rows. The paper's own count of 160 experiments is not
@@ -390,7 +337,7 @@ Recorded so a reader can see what was tried and discarded.
 | Dataset | [`marcelbinz/Psych-101`](https://huggingface.co/datasets/marcelbinz/Psych-101), train split, 60,092 rows |
 | Dataset | [`marcelbinz/Psych-101-test`](https://huggingface.co/datasets/marcelbinz/Psych-101-test), test split, 6,561 rows (gated) |
 | Revisions | `Psych-101` `611565c66395e2787cd7e3305149bb75dc138024` (modified 2024-11-02) · `Psych-101-test` `88acfc178f3a41e2f323b1e0c0a5cd73bb02414d` (modified 2024-10-23) |
-| Verified | `verify_all.py` last run 2026-09-20: 43 of 43 figures reproduced (Python 3.13.15, `datasets` 4.8.5, Linux x86_64). **Re-run due before publication:** [date of re-run; confirm both revision hashes above are unchanged] |
+| Verified | `verify_all.py` last run 2026-09-20: 43 of 43 figures reproduced (Python 3.13.15, `datasets` 4.8.5, Linux x86_64). On 27 December 2026 both datasets were still at the revisions above; the script was not re-run on that date. |
 | Context | Binz et al., *A foundation model to predict and capture human cognition*, Nature **644**, 1002–1009 (2025), [doi:10.1038/s41586-025-09215-4](https://doi.org/10.1038/s41586-025-09215-4) |
 | Original study | Kumar et al., *Disentangling Abstraction from Statistical Pattern Matching in Human and Machine Learning*, PLOS Comput Biol (2023), [doi:10.1371/journal.pcbi.1011316](https://doi.org/10.1371/journal.pcbi.1011316) |
 | Metadata | [`experiments.csv`](https://github.com/marcelbinz/Llama-3.1-Centaur-70B), Centaur repository — maps dataset paths to the task names used in the paper |
@@ -399,8 +346,7 @@ Recorded so a reader can see what was tried and discarded.
 
 **Communication with the authors**: Marcel Binz and Sreejan Kumar were
 emailed on 20 September 2026, before anything was made public. Their replies
-are private and are not reproduced here. The question in C9a was put to Binz
-on [date — fill in] and was unanswered as of [date — fill in].
+are private and are not reproduced here.
 
 **AI assistance**: this analysis was developed with Claude (Anthropic).
 Every figure reported was produced by running the included script, and the

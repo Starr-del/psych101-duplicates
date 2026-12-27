@@ -10,7 +10,7 @@ are exact copies of training rows**. That is about 1.4% of the evaluation set.
 
 The dataset's authors were contacted before this was made public. Whether the
 published Centaur model was trained and evaluated on the uploaded files or on
-corrected ones is **not known**, and nothing here claims the paper's headline
+corrected ones **cannot be settled from the public data**, and nothing here claims the paper's headline
 results are wrong.
 
 ## Check it yourself (about a minute)
