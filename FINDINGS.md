@@ -359,7 +359,7 @@ Recorded so a reader can see what was tried and discarded.
 | Dataset | [`marcelbinz/Psych-101`](https://huggingface.co/datasets/marcelbinz/Psych-101), train split, 60,092 rows |
 | Dataset | [`marcelbinz/Psych-101-test`](https://huggingface.co/datasets/marcelbinz/Psych-101-test), test split, 6,561 rows (gated) |
 | Revisions | `Psych-101` `611565c66395e2787cd7e3305149bb75dc138024` (modified 2024-11-02) · `Psych-101-test` `88acfc178f3a41e2f323b1e0c0a5cd73bb02414d` (modified 2024-10-23) |
-| Verified | `verify_all.py` last run 2026-09-20: 43 of 43 figures reproduced (Python 3.13.15, `datasets` 4.8.5, Linux x86_64). On 27 December 2026 both datasets were still at the revisions above; the script was not re-run on that date. |
+| Verified | `verify_all.py` last run 2026-12-27: 43 of 43 figures reproduced at the revisions above (Python 3.13.18, `datasets` 5.0.1, Linux x86_64). An earlier run on 2026-09-20 gave the same result (Python 3.13.15, `datasets` 4.8.5); its output is saved in `notebooks/01_verify_all.ipynb`. |
 | Context | Binz et al., *A foundation model to predict and capture human cognition*, Nature **644**, 1002–1009 (2025), [doi:10.1038/s41586-025-09215-4](https://doi.org/10.1038/s41586-025-09215-4) |
 | Original study | Kumar et al., *Disentangling Abstraction from Statistical Pattern Matching in Human and Machine Learning*, PLOS Comput Biol (2023), [doi:10.1371/journal.pcbi.1011316](https://doi.org/10.1371/journal.pcbi.1011316) |
 | Metadata | [`experiments.csv`](https://github.com/marcelbinz/Llama-3.1-Centaur-70B), Centaur repository — maps dataset paths to the task names used in the paper |

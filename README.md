@@ -39,7 +39,7 @@ access to the gated `Psych-101-test` dataset for the overlap sections. No GPU.
 | [`FINDINGS.md`](FINDINGS.md) | Every claim, its evidence, how confident the evidence allows anyone to be, what is **not** claimed, and the errors I made and corrected along the way. Start here. |
 | `verify_all.py` | Recomputes the numbers behind claims C1–C8 and marks each pass or fail. |
 | `check_original_study.py` | Compares the 16 blocks with the original study's public data. No login needed. |
-| `notebooks/01_verify_all.ipynb` | The same script for Colab, with the output of the last full run. |
+| `notebooks/01_verify_all.ipynb` | The same script for Colab, with the output of the 20 September 2026 run. A re-run on 27 December 2026 gave the same results. |
 | `notebooks/06_centaur_8b_replication.ipynb` | Compares the released 8B model with its base model on 200 rows of the public **training** split. Not a replication of the paper's held-out result. GPU, free Colab T4. |
 | `archive/` | The raw working notebook, kept as it was, including analyses I later discarded (listed under *Corrections* in FINDINGS). |
 
