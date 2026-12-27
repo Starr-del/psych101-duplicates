@@ -8,6 +8,11 @@ records**. Because the copies carry different participant IDs, splitting the dat
 by participant did not separate them: **all 92 held-out test rows for this experiment
 are exact copies of training rows**. That is about 1.4% of the evaluation set.
 
+The original study's own public data shows 799 people in 16 groups, with a
+different score for every person within each group. The group sizes match the 16
+repeated blocks exactly. That points to the copying having happened when the
+study was converted for Psych-101, not in the study itself.
+
 The dataset's authors were contacted before this was made public. Whether the
 published Centaur model was trained and evaluated on the uploaded files or on
 corrected ones **cannot be settled from the public data**, and nothing here claims the paper's headline
@@ -33,21 +38,23 @@ access to the gated `Psych-101-test` dataset for the overlap sections. No GPU.
 |---|---|
 | [`FINDINGS.md`](FINDINGS.md) | Every claim, its evidence, how confident the evidence allows anyone to be, what is **not** claimed, and the errors I made and corrected along the way. Start here. |
 | `verify_all.py` | Recomputes the numbers behind claims C1–C8 and marks each pass or fail. |
+| `check_original_study.py` | Compares the 16 blocks with the original study's public data. No login needed. |
 | `notebooks/01_verify_all.ipynb` | The same script for Colab, with the output of the last full run. |
-| `notebooks/06_centaur_8b_replication.ipynb` | Replicates Centaur's headline result at 8B scale on 200 rows. GPU, free Colab T4. |
+| `notebooks/06_centaur_8b_replication.ipynb` | Compares the released 8B model with its base model on 200 rows of the public **training** split. Not a replication of the paper's held-out result. GPU, free Colab T4. |
 | `archive/` | The raw working notebook, kept as it was, including analyses I later discarded (listed under *Corrections* in FINDINGS). |
 
 ## What this does not show
 
 - That the paper's reported numbers are inflated. The overlap affects one experiment
   and 1.4% of the evaluation rows.
-- Why the duplication happened. Only the dataset's authors can say.
+- Exactly which processing step caused the duplication.
 - Any intent. Nothing here is an allegation of misconduct.
 
 ## AI assistance
 
-This analysis was developed with Claude (Anthropic). Every figure comes from running
-the code in this repository, and where a script disagrees with the prose, the script is right.
+This analysis was developed with Claude (Anthropic). Figures come from
+running the code in this repository or are read from the cited public sources. Where a
+script's numbers disagree with the prose, the numbers are right.
 
 ## Licence
 

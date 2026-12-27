@@ -7,6 +7,7 @@ confident that evidence allows anyone to be. It is written to be checked.
 `verify_all.py` recomputes the numbers behind claims C1–C8 and marks each
 one pass or fail. The figures in C9a are read from the Centaur repository's
 public metadata and from the paper, not recomputed by that script.
+`check_original_study.py` recomputes the comparison in C9 and C10.
 
 ---
 
@@ -126,10 +127,11 @@ This matters for how the finding should be read. The split procedure was
 sound. It was defeated by duplication upstream of it, because identifiers
 distinguish rows that the data does not.
 
-### C6 — For this experiment, held-out evaluation measures recall, not prediction
+### C6 — For this experiment, the public split cannot test prediction of new people
 
 Follows from C4 and C5. A model fine-tuned on these rows and then scored
-on byte-identical copies is being asked to reproduce what it memorised.
+on byte-identical copies is being tested on records it has already seen, so
+the score cannot separate prediction from recall.
 
 **Strong.** The inference is direct, but what it implies for any published
 figure depends on which files were used in training, which the public data
@@ -166,14 +168,13 @@ could in principle be wrong. Taken at face value, identifiers created in
 have been assigned during any later processing, which is an ordinary and
 legitimate step.
 
-### C9a — The paper's own statistics for this task match the duplicated training rows
+### C9a — The paper's statistics for this task match the duplicated training rows
 
 The Centaur repository's
 [`experiments.csv`](https://github.com/marcelbinz/Llama-3.1-Centaur-70B)
-maps this dataset path to the name "Tile-revealing task". The Supplementary
-Information of Binz et al. (Nature 644, 1002–1009) gives,
-for the "Tile-revealing task", **1 experiment, 707 participants, 321,738
-choices**.
+maps this dataset path to the name "Tile-revealing task". For that task the
+Centaur preprint ([arXiv:2410.20268v3](https://arxiv.org/abs/2410.20268v3))
+lists **1 experiment, 707 participants, 321,738 choices**.
 
 In the public training split, `kumar2023disentangling/exp1.csv` has 707 rows
 holding 16 distinct transcripts. Multiplying each transcript's number of
@@ -183,53 +184,62 @@ choices by the number of times it appears gives
     + 438x44 + 195x44 + 565x44 + 281x43 + 218x43 + 734x43 + 546x41 + 450x41
     = 321,738
 
-which is the paper's figure exactly. The paper's task statistics therefore
-match the duplicated public build, not a deduplicated one.
+which is the listed figure exactly. **Strong**: these statistics were computed
+on the duplicated rows, counting 707 repeated records as 707 participants.
 
-**What this shows.** The Supplementary Information's statistics for this task
-are consistent with having been computed on the duplicated build, counting
-707 repeated records as 707 participants.
+**A second public figure does not match.** The same `experiments.csv` lists
+799 participants and 365,565 choices for this task. All 799 duplicated rows
+together hold between 364,052 and 364,905 choices, depending on which
+transcript is the one with 49 copies. So 365,565 was not counted from the
+duplicated rows, which suggests that more than one version of this
+experiment's data has existed.
 
-**What it does not show.** Which files the model was trained and evaluated
-on. The statistics could have been generated from the uploaded dataset when
-the Supplementary Information was written, after training. It raises the
-probability that training also used the duplicated build; it does not settle
-it. The public data cannot settle it.
+**What this does not show.** Which version the model was trained or evaluated
+on. The public data cannot settle it.
 
-*Evidence*: the SI's task metadata (read 24 November 2026 from the Helmholtz
-Munich repository copy of the Supplementary Information; **still to be
-checked against the Nature PDF**) and the arithmetic above, using
-per-sequence choice counts and copy counts from the public training split.
-**Strong** as an arithmetic match; the inference about training is a
-**hypothesis**. The per-sequence counts are not yet recomputed by
-`verify_all.py`.
+**The task has a reported held-out score.** Table 1 of the preprint's
+Supplementary Information, "Full negative log-likelihoods on held-out
+participants", lists the Tile-revealing task at 1.8713 for Centaur and 2.7380
+for Llama. The Nature version has a table with the same description (Extended
+Data Table 1); its rows were not checked here. If that score was computed on
+the public test file, all 92 rows behind it are copies of public training rows.
+Whether it was is not known, and no claim is made that the score is too high.
 
-### C9 — Where the duplication originated
+### C9 — The original study's public data has the same group structure, but distinct people
 
 The public release of the original study,
 [`sreejank/Abstract_Neural_Metamers`](https://github.com/sreejank/Abstract_Neural_Metamers),
-contains one behavioural data file, `data/performancedata.csv`, with the
-columns `abstraction, condition, member, performance` — one performance
-score per participant per condition. It holds no trial-level selections at
-all.
+contains `data/performancedata.csv`, with one performance score per person. It
+holds no trial-level choices, so the sequences themselves cannot be compared.
+Two things can be:
 
-The coordinate sequences in Psych-101 therefore did not come from the
-public release, and cannot be compared against it. **This question cannot
-be settled from public data by anyone.** Only the original authors can say
-whether their source data contains 707 distinct choice sequences or 16.
+- **Group sizes.** The file has 799 human rows in 16 groups (8 abstractions x 2
+  conditions). Fifteen groups have 50 people and one has 49. In file order the
+  group of 49 is second. In Psych-101, sorted by identifier creation time, the
+  block of 49 is also second.
+- **Scores.** Within every one of the 16 groups, every person's score is
+  different. Scores are based on the tiles each person revealed, and everyone
+  in a condition played the same grids, so identical choice sequences would be
+  expected to give identical scores.
 
-### C10 — A possible mechanism: matching by condition rather than by participant
+The published paper describes the same design: sixteen conditions, 50
+participants in each, and each participant in only one condition
+([doi:10.1371/journal.pcbi.1011316](https://doi.org/10.1371/journal.pcbi.1011316)).
+It reports 800 participants; the public file has 799 human rows.
 
-The 799 rows divide into 16 groups of exactly 50, less one row. Fifty
-participants in each of sixteen conditions — 800 recruited, 799 usable — is
-an ordinary experimental design. If transcripts were matched to
-participants at the level of condition rather than individually, every
-participant in a condition would receive the same record, producing
-precisely this structure. The public data file having a `condition` column
-is consistent with it.
+*Evidence*: `check_original_study.py`. **Certain** as description. **Strong**
+that the original study recorded different behaviour from different people, and
+that the duplication was introduced afterwards.
 
-**Hypothesis.** Offered because it is testable, not because it is
-established. Only the dataset's authors could test it.
+### C10 — A likely mechanism: one record repeated for everyone in a condition
+
+The 16 blocks in Psych-101 match the study's 16 abstraction-by-condition
+groups in number, size and position. The simplest explanation is that, when the
+transcripts were built, one person's record was written out for every member of
+their group.
+
+**Strong** that each block corresponds to one group. **Hypothesis** as to the
+step that caused it, because the processing code was not examined.
 
 ---
 
@@ -238,8 +248,8 @@ established. Only the dataset's authors could test it.
 - **That `ruggeri2022globalizability` contains duplicated records.** It
   has 851 repeated transcripts, and 174 of its evaluation rows appear in
   training. Its group-size distribution — 611 pairs, 86 triples, 16 fours,
-  5 fives — is the decaying tail that chance produces, qualitatively unlike
-  kumar's flat block, and no claim of duplication is made about it.
+  5 fives — is a decaying tail, unlike kumar's flat blocks, and no claim of
+  duplication is made about it.
 
   This is emphatically *not* a finding that ruggeri is clean, and the
   evidence available does not point that way. `verify_all.py` §3 measures
@@ -258,8 +268,9 @@ established. Only the dataset's authors could test it.
   **Ruggeri is unresolved and deliberately out of scope.** It warrants the
   same treatment kumar received, as separate work. No claim about it,
   in either direction, should be drawn from this document.
-- **That the overlap inflated any reported figure.** No claim is made about
-  any result in the paper.
+- **That the overlap inflated any reported figure.** A held-out score is
+  reported for this task (C9a), but nothing here shows that it is too high, or
+  which version of the files it was computed on.
 - **That the corpus-wide aggregate is materially affected.** This is one of
   the 76 experiment files in the public training split, and 1.4% of the
   evaluation set's rows. The paper's own count of 160 experiments is not
@@ -328,6 +339,17 @@ Recorded so a reader can see what was tried and discarded.
    the raggedness was the 90/10 split, not the data. Any structural claim
    about a Psych-101 experiment must be computed across both splits.
 
+10. **Saying the origin could not be examined from public data.** Earlier
+   versions, including the first one published on 27 December 2026, said only
+   the original authors could say whether the source data held 16 distinct
+   sequences. The original study's public scores had not been compared group by
+   group. They bear directly on it (C9), and C10 was strengthened as a result.
+11. **Describing the 8B run as a replication of the headline result.** The
+   README did so until 27 December 2026. That run scored rows from the public
+   *training* split, not from held-out people. The
+   paper's headline result is on held-out participants. The run shows only that
+   the released 8B adapter fits those rows better than its base model does.
+
 ---
 
 ## Provenance
@@ -341,6 +363,7 @@ Recorded so a reader can see what was tried and discarded.
 | Context | Binz et al., *A foundation model to predict and capture human cognition*, Nature **644**, 1002–1009 (2025), [doi:10.1038/s41586-025-09215-4](https://doi.org/10.1038/s41586-025-09215-4) |
 | Original study | Kumar et al., *Disentangling Abstraction from Statistical Pattern Matching in Human and Machine Learning*, PLOS Comput Biol (2023), [doi:10.1371/journal.pcbi.1011316](https://doi.org/10.1371/journal.pcbi.1011316) |
 | Metadata | [`experiments.csv`](https://github.com/marcelbinz/Llama-3.1-Centaur-70B), Centaur repository — maps dataset paths to the task names used in the paper |
+| Statistics in C9a | Preprint [arXiv:2410.20268v3](https://arxiv.org/abs/2410.20268v3) and `experiments.csv`, read 27 December 2026 |
 | Method | MD5 of each row's `text`; responses extracted with `<<(.*?)>>`; UUID timestamps decoded from the version-1 layout |
 | Requirements | `datasets`, `huggingface_hub`. No model, no GPU, a few minutes |
 
@@ -349,8 +372,11 @@ emailed on 20 September 2026, before anything was made public. Their replies
 are private and are not reproduced here.
 
 **AI assistance**: this analysis was developed with Claude (Anthropic).
-Every figure reported was produced by running the included script, and the
-script is the authority — where it disagrees with this document, the
-script is right and this document needs fixing.
+The figures in C1–C8 come from `verify_all.py`, and those in C9 and C10 from
+`check_original_study.py`. C9a combines those counts with figures read from the
+preprint. Where a script's numbers disagree with this document, the numbers are
+right. The explanatory text printed by `verify_all.py` was written before the
+comparison in C9, and says the origin cannot be examined from public data; C9
+and C10 supersede it.
 
 **Licence**: CC0 / public domain. Reuse freely, without attribution.
